@@ -1,0 +1,278 @@
+{% extends "layout.html" %}
+
+{% block title %}
+{% if form.instance.pk %}Edit Tweet{% else %}Create Tweet{% endif %} | GT
+{% endblock %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 700px;
+        margin: 60px auto;
+        padding: 20px;
+    }
+
+    .form-hero {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .form-hero h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+        
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+    }
+
+    .form-hero .subtitle {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+    }
+
+    .form-card {
+        background: rgba(59, 130, 246, 0.03);
+        border: 2px solid rgba(59, 130, 246, 0.1);
+        border-radius: 20px;
+        padding: 40px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 40px rgba(59, 130, 246, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .form-card:hover {
+        box-shadow: 0 15px 50px rgba(59, 130, 246, 0.12);
+        border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    .form-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+    }
+
+    .form-icon svg {
+        width: 35px;
+        height: 35px;
+        color: white;
+    }
+
+    .form-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+        color: var(--text-primary);
+    }
+
+    .form p {
+        margin-bottom: 25px;
+    }
+
+    .form label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+        font-size: 1rem;
+    }
+
+    .form input[type="text"],
+    .form textarea,
+    .form input[type="file"] {
+        width: 100%;
+        padding: 15px 20px;
+        border: 2px solid rgba(59, 130, 246, 0.2);
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+    }
+
+    .form input[type="text"]:focus,
+    .form textarea:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    .form textarea {
+        min-height: 150px;
+        resize: vertical;
+        font-family: inherit;
+    }
+
+    .form input[type="file"] {
+        padding: 12px 15px;
+        cursor: pointer;
+    }
+
+    .form .helptext {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-top: 5px;
+        font-style: italic;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 35px;
+        flex-wrap: wrap;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+        border: none;
+        color: white;
+        padding: 15px 45px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+        background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+        color: white;
+    }
+
+    .btn-back {
+        background: rgba(59, 130, 246, 0.1);
+        border: 2px solid rgba(59, 130, 246, 0.3);
+        color: #3b82f6;
+        padding: 15px 35px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-back:hover {
+        background: rgba(59, 130, 246, 0.15);
+        border-color: #3b82f6;
+        transform: translateY(-3px);
+        color: #3b82f6;
+    }
+
+    .form-tips {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(59, 130, 246, 0.05);
+        border-left: 4px solid #3b82f6;
+        border-radius: 10px;
+    }
+
+    .form-tips h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+    }
+
+    .form-tips ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+    .form-tips li {
+        margin-bottom: 5px;
+    }
+
+    @media (max-width: 576px) {
+        .form-card {
+            padding: 30px 20px;
+        }
+
+        .form-hero h1 {
+            font-size: 2rem;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+        .btn-submit,
+        .btn-back {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-hero">
+        <h1>Welcome to Express Away</h1>
+        <p class="subtitle">Share your thoughts with the world</p>
+    </div>
+
+    <div class="form-card">
+        <div class="form-icon">
+            {% if form.instance.pk %}
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+            </svg>
+            {% else %}
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+            </svg>
+            {% endif %}
+        </div>
+
+        <h2 class="form-title">
+            {% if form.instance.pk %}
+                ✏️ Edit Your Tweet
+            {% else %}
+                ✨ Create New Tweet
+            {% endif %}
+        </h2>
+
+        <form method="post" enctype="multipart/form-data" class="form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            
+            <div class="button-group">
+                <button class="btn-submit" type="submit">
+                    {% if form.instance.pk %}
+                        💾 Update Tweet
+                    {% else %}
+                        🚀 Post Tweet
+                    {% endif %}
+                </button>
+                <a href="{% url 'tweet_list' %}" class="btn-back">
+                    ← Back to Feed
+                </a>
+            </div>
+        </form>
+
+        <div class="form-tips">
+            <h4>💡 Quick Tips:</h4>
+            <ul>
+                <li>Keep your tweets concise and engaging</li>
+                <li>Add images to make your tweets stand out</li>
+                <li>Use hashtags to reach more people</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

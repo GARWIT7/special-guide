@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   
+
+
+    <title>Express Away - Your voice, amplified</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+ <script>
+  tailwind.config = {
+    darkMode: 'class'
+  }
+</script>
+
+    <style>
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-bg {
+            background: linear-gradient(to right, #3b82f6, #6366f1);
+        }
+        .gradient-bg:hover {
+            background: linear-gradient(to right, #2563eb, #4f46e5);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 transition-all duration-500  transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 backdrop-blur-sm bg-opacity-90 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 gradient-bg rounded-lg flex items-center justify-center shadow-lg">
+                        <span class="text-white font-bold text-sm">GT</span>
+                    </div>
+                    <span class="text-xl font-semibold tracking-tight">Express Away</span>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 hover:scale-105 transition-transform" aria-label="Toggle theme">
+                        <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
+        <div class="text-center max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500 bg-opacity-10 text-blue-600 dark:text-blue-400 text-sm font-medium mb-8">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                Share what matters
+            </div>
+            
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                Your voice,
+                <span class="gradient-text"> amplified</span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
+                Join the conversation. Share ideas, connect with people, and stay in the know with what's happening around the world.
+            </p>
+
+            <a href="{% url 'tweet_list' %}" class="group inline-flex items-center gap-2 gradient-bg text-white font-semibold px-8 py-4 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                Start expressing
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 hover:scale-105 transition-transform duration-300">
+                <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center mb-4 shadow-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Instant sharing</h3>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Post your thoughts in seconds and reach your audience immediately.
+                </p>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 hover:scale-105 transition-transform duration-300">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 shadow-lg" style="background: linear-gradient(to bottom right, #a855f7, #ec4899);">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Build community</h3>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Connect with like-minded people and grow your network organically.
+                </p>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 hover:scale-105 transition-transform duration-300">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 shadow-lg" style="background: linear-gradient(to bottom right, #10b981, #14b8a6);">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Global reach</h3>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Your message can travel across continents in real-time.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="bg-slate-50 dark:bg-slate-800 rounded-3xl p-12 border border-slate-200 dark:border-slate-800">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">
+                Join a growing community
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">
+                        500M+
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400">Active members</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl sm:text-5xl font-bold mb-2" style="background: linear-gradient(to right, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        1B+
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400">Posts shared daily</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl sm:text-5xl font-bold mb-2" style="background: linear-gradient(to right, #10b981, #14b8a6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        195+
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400">Countries worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+                Ready to express yourself?
+            </h2>
+            <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto">
+                Join thousands of people already sharing their stories, ideas, and moments.
+            </p>
+            <a href="{% url 'tweet_list' %}" class="group inline-flex items-center gap-2 gradient-bg text-white font-semibold px-8 py-4 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                Get started now
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 gradient-bg rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xs">GT</span>
+                    </div>
+                    <span class="text-sm text-slate-600 dark:text-slate-400">© 2026 Express Away</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Built with passion and precision
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // Load saved theme preference
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-lg p-5" style="max-width: 420px; width: 100%;">
+        
+        <div class="text-center mb-4">
+            <div class="display-5 mb-2">🔐</div>
+            <h2 class="fw-bold">Welcome back</h2>
+            <p class="text-muted">
+                Log in to continue expressing yourself
+            </p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+            </div>
+
+            <div class="mb-4">
+                {{ form.password.label_tag }}
+                {{ form.password }}
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    Log in
+                </button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="text-muted mb-1">
+                Don’t have an account?
+            </p>
+            <a href="{% url 'register' %}" class="fw-semibold text-decoration-none">
+                Register here →
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

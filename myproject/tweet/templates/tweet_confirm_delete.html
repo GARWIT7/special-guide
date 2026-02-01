@@ -1,0 +1,179 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Delete Tweet | GT
+{% endblock %}
+
+{% block content %}
+<style>
+    .delete-container {
+        max-width: 600px;
+        margin: 80px auto;
+        padding: 20px;
+    }
+
+    .delete-card {
+        background: rgba(239, 68, 68, 0.05);
+        border: 2px solid rgba(239, 68, 68, 0.2);
+        border-radius: 20px;
+        padding: 50px 40px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 40px rgba(239, 68, 68, 0.1);
+    }
+
+    .warning-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 30px;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+        }
+        50% {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 15px rgba(239, 68, 68, 0);
+        }
+    }
+
+    .warning-icon svg {
+        width: 45px;
+        height: 45px;
+        color: white;
+    }
+
+    .delete-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: var(--text-primary);
+    }
+
+    .delete-message {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        margin-bottom: 40px;
+        line-height: 1.6;
+    }
+
+    .btn-delete-confirm {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        border: none;
+        color: white;
+        padding: 15px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        margin-right: 15px;
+    }
+
+    .btn-delete-confirm:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(239, 68, 68, 0.4);
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        color: white;
+    }
+
+    .btn-cancel {
+        background: rgba(59, 130, 246, 0.1);
+        border: 2px solid #3b82f6;
+        color: #3b82f6;
+        padding: 15px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-cancel:hover {
+        background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+        color: white;
+        border-color: transparent;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+    }
+
+    .button-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .info-text {
+        margin-top: 30px;
+        padding: 15px;
+        background: rgba(59, 130, 246, 0.05);
+        border-radius: 10px;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 576px) {
+        .delete-card {
+            padding: 40px 25px;
+        }
+        
+        .delete-title {
+            font-size: 1.5rem;
+        }
+        
+        .button-group {
+            flex-direction: column;
+            width: 100%;
+        }
+        
+        .btn-delete-confirm,
+        .btn-cancel {
+            width: 100%;
+            margin: 5px 0;
+        }
+    }
+</style>
+
+<div class="delete-container">
+    <div class="delete-card">
+        <div class="warning-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+        </div>
+
+        <h1 class="delete-title">Delete Tweet?</h1>
+        
+        <p class="delete-message">
+            This action cannot be undone. Are you sure you want to permanently delete this tweet?
+        </p>
+
+        <form method="post" style="display: inline;">
+            {% csrf_token %}
+            <div class="button-group">
+                <button type="submit" class="btn-delete-confirm">
+                    🗑️ Yes, Delete It
+                </button>
+                <a class="btn-cancel" href="{% url 'tweet_list' %}">
+                    ← No, Keep It
+                </a>
+            </div>
+        </form>
+
+        <div class="info-text">
+            💡 Tip: Once deleted, this tweet will be gone forever
+        </div>
+    </div>
+</div>
+{% endblock %}
